@@ -4,242 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d1c">
+<meta name="theme-color" content="#080b18">
 <title>VidoMagic AI Studio</title>
 <style>
+:root{--bg:#080b18;--panel:#11172a;--panel2:#171f36;--text:#f5f7ff;--muted:#9ba8c5;--purple:#8b5cf6;--blue:#4388ff;--line:#26314d;--green:#35d39a}
 *{box-sizing:border-box}
-body{margin:0;background:#090d1c;color:#f5f6ff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111831;border-bottom:1px solid #283252}
-.logo{font-size:25px;font-weight:bold;color:#9b8cff}
-.logo span{color:#fff}
-header p{color:#aab2d0;font-size:13px;margin:7px 0 0}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#0d1428}
-nav button{background:#1a2340;color:white;border:1px solid #303b61;padding:11px 15px;border-radius:10px;white-space:nowrap}
-nav button.active{background:#6955ed}
-main{padding:16px;max-width:900px;margin:auto}
-.panel{background:#121b35;border:1px solid #283557;border-radius:15px;padding:17px;margin-bottom:16px}
-h2{font-size:20px;margin:0 0 15px}
-h3{font-size:16px}
-p{line-height:1.5}
-label{display:block;margin:14px 0 7px;color:#cbd2ee;font-size:14px}
-input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #354267;background:#0a1227;color:white;font-size:15px}
-textarea{min-height:140px;resize:vertical}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#25205a 0,transparent 32%),var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.primary{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(100deg,#7057f3,#a14be9);color:white;font-size:16px;font-weight:bold;margin-top:16px}
-.secondary{padding:10px 14px;background:#202c4d;color:white;border:1px solid #3c4b76;border-radius:9px}
-.small{font-size:12px;color:#aab2d0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.scene{padding:13px;background:#0c142b;border:1px solid #354267;border-radius:10px;margin:12px 0}
-.scene h3{color:#b6aaff;margin-top:0}
-.tag{display:inline-block;background:#29234c;color:#c9bcff;padding:5px 9px;border-radius:20px;font-size:12px}
-.hidden{display:none}
-.item{padding:12px;border-bottom:1px solid #303b58}
-footer{text-align:center;padding:25px;color:#8590b4;font-size:12px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}main{padding:12px}}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0c1122;border-right:1px solid var(--line);padding:25px 16px;position:fixed;inset:0 auto 0 0}
+.brand{font-size:22px;font-weight:800;margin:5px 10px 35px}
+.brand span{color:#a78bfa}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:6px}
+.nav button{display:block;width:100%;text-align:left;color:#aab5d0;background:none;border:0;padding:14px;border-radius:11px;margin:5px 0}
+.nav button.active,.nav button:hover{background:#252044;color:white}
+.sidebar-note{position:absolute;bottom:22px;left:18px;right:18px;color:var(--muted);font-size:12px;line-height:1.6}
+main{margin-left:245px;width:calc(100% - 245px);padding:30px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.top h1{font-size:26px;margin:0 0 7px}
+.muted{color:var(--muted);font-size:13px}
+.status{border:1px solid #315b55;background:#102c2b;color:#70e2bc;padding:9px 13px;border-radius:30px;font-size:12px}
+.page{display:none}.page.active{display:block}
+.hero{padding:28px;border:1px solid #34305f;border-radius:20px;background:linear-gradient(115deg,#211b4b,#15264c 65%,#17213a);margin-bottom:22px}
+.hero h2{font-size:27px;margin:0 0 10px}.hero p{color:#c3c8e2;line-height:1.6;max-width:680px}
+.btn{border:0;border-radius:10px;padding:12px 17px;color:white;background:linear-gradient(100deg,var(--purple),var(--blue));font-weight:700}
+.btn.secondary{background:#202a43;border:1px solid var(--line)}
+.btn.danger{background:#512536}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:18px 0}
+.card{background:linear-gradient(145deg,var(--panel),#101629);border:1px solid var(--line);border-radius:16px;padding:19px}
+.card h3{margin:0 0 9px;font-size:16px}.card p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.stat{font-size:27px;font-weight:800;margin:8px 0}
+.section-title{font-size:19px;margin:25px 0 14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;color:#c8d1e7;margin-bottom:8px}
+input,textarea,select{width:100%;background:#0b1121;color:white;border:1px solid #303b59;border-radius:10px;padding:13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#8b72fa}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+.full{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.output{white-space:pre-wrap;background:#090f1e;border:1px solid var(--line);padding:16px;border-radius:12px;color:#dce5ff;line-height:1.7;font-size:13px;margin-top:14px;overflow-wrap:anywhere}
+.project{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.project strong{display:block;margin-bottom:5px}
+.tag{font-size:11px;color:#a9b6d3}
+.notice{border:1px solid #66522a;background:#2b2414;color:#f1d89b;padding:14px;border-radius:12px;font-size:13px;line-height:1.6;margin:15px 0}
+.integration{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.pending{font-size:11px;color:#f0ce85;border:1px solid #66522a;padding:6px 9px;border-radius:20px}
+.mobilebar{display:none}
+@media(max-width:850px){.sidebar{display:none}main{margin:0;width:100%;padding:20px 15px 90px}.grid{grid-template-columns:1fr 1fr}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0d1427;border-top:1px solid var(--line);justify-content:space-around;padding:9px 3px;z-index:5}.mobilebar button{background:none;border:0;color:#b9c4df;font-size:11px;padding:7px}.mobilebar button.active{color:#b69cff}.top h1{font-size:22px}}
+@media(max-width:520px){.grid,.formgrid{grid-template-columns:1fr}.hero h2{font-size:23px}.top{align-items:flex-start}.status{font-size:10px}}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">VidoMagic <span>AI</span> ✨</div>
- <p>Your AI Story & Video Creation Studio</p>
-</header>
-
-<nav>
- <button class="active" onclick="showPage('home',this)">Home</button>
- <button onclick="showPage('create',this)">Create Video</button>
- <button onclick="showPage('history',this)">History</button>
- <button onclick="showPage('about',this)">About</button>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">VidoMagic <span>AI</span><small>CREATIVE STUDIO</small></div>
+<nav class="nav">
+<button class="active" data-page="dashboard">⌂ Dashboard</button>
+<button data-page="create">✦ Create Video</button>
+<button data-page="projects">▣ My Projects</button>
+<button data-page="integrations">◈ AI Integrations</button>
+<button data-page="about">ⓘ About Studio</button>
 </nav>
-
+<div class="sidebar-note">Your creative workspace<br>Build stories. Create scenes.<br><br>Version 2.0 · Studio Preview</div>
+</aside>
 <main>
-<section id="home">
- <div class="panel">
-  <span class="tag">AI CREATOR STUDIO</span>
-  <h2 style="margin-top:15px">अपनी कहानी को वीडियो में बदलें!</h2>
-  <p>अपनी कहानी लिखें और उसके लिए Scene-by-Scene वीडियो प्लान तैयार करें।</p>
-  <button class="primary" onclick="showPage('create',document.querySelectorAll('nav button')[1])">+ Create New Project</button>
- </div>
- <div class="grid">
-  <div class="panel"><h3>🎬 Story to Scenes</h3><p class="small">कहानी को अलग-अलग सीन में बाँटें।</p></div>
-  <div class="panel"><h3>👤 Character Consistency</h3><p class="small">हर सीन में एक जैसा कैरेक्टर रखने के निर्देश।</p></div>
-  <div class="panel"><h3>🎙️ Voice & Music</h3><p class="small">नैरेशन और साउंड के निर्देश।</p></div>
-  <div class="panel"><h3>📁 Project History</h3><p class="small">अपने पुराने प्रोजेक्ट देखें।</p></div>
- </div>
+<div class="top">
+<div><h1 id="pageTitle">Dashboard</h1><div class="muted">Welcome to your AI video creation workspace.</div></div>
+<div class="status">● Studio Preview</div>
+</div>
+
+<section class="page active" id="dashboard">
+<div class="hero">
+<h2>Turn Your Stories Into Videos</h2>
+<p>Plan your story, break it into scenes and prepare prompts for your AI video tools — all from one creative workspace.</p>
+<button class="btn" onclick="showPage('create')">＋ Create New Project</button>
+</div>
+<div class="grid">
+<div class="card"><div class="muted">Saved Projects</div><div class="stat" id="statProjects">0</div><p>Your projects saved in this browser.</p></div>
+<div class="card"><div class="muted">Studio Tools</div><div class="stat">5</div><p>Story planning, scene prompts, history and export tools.</p></div>
+<div class="card"><div class="muted">AI Video Rendering</div><div class="stat">—</div><p>Backend connection required.</p></div>
+</div>
+<h3 class="section-title">Start creating</h3>
+<div class="grid">
+<div class="card"><h3>✍️ Story to Scenes</h3><p>Turn your Hindi or English story into an organized scene plan.</p></div>
+<div class="card"><h3>🎭 Character Consistency</h3><p>Add character details to reuse in every scene prompt.</p></div>
+<div class="card"><h3>📦 Project History</h3><p>Save and reopen your scene plans on this device.</p></div>
+</div>
+<div class="notice">Important: This version is the working frontend studio. Real AI video generation, voice generation, cloud projects and MP4 rendering are not connected yet. They need a secure backend and AI provider connections.</div>
 </section>
 
-<section id="create" class="hidden">
- <div class="panel">
-  <h2>🎬 Create Your Video</h2>
-  <label>Project Name</label>
-  <input id="projectName" placeholder="जैसे: गरीब किसान और जादुई कुआँ">
-  <label>अपनी पूरी कहानी लिखें</label>
-  <textarea id="story" placeholder="यहाँ अपनी कहानी लिखें..."></textarea>
-  <div class="grid">
-   <div>
-    <label>Video Duration</label>
-    <select id="duration">
-     <option value="1">1 Minute</option>
-     <option value="3">3 Minutes</option>
-     <option value="5" selected>5 Minutes</option>
-     <option value="8">8 Minutes</option>
-     <option value="10">10 Minutes</option>
-    </select>
-   </div>
-   <div>
-    <label>Video Style</label>
-    <select id="style">
-     <option>3D Cartoon Animation</option>
-     <option>Realistic Cinematic</option>
-     <option>3D Pixar Style</option>
-     <option>Fantasy Animation</option>
-    </select>
-   </div>
-  </div>
-  <label>Video Format</label>
-  <select id="format">
-   <option>Vertical 9:16</option>
-   <option>Landscape 16:9</option>
-   <option>Square 1:1</option>
-  </select>
-  <label>Character Consistency</label>
-  <select id="character">
-   <option value="yes">ON - Same character in every scene</option>
-   <option value="no">OFF</option>
-  </select>
-  <label>Narration</label>
-  <select id="voice">
-   <option>Hindi Male Narrator</option>
-   <option>Hindi Female Narrator</option>
-   <option>English Narrator</option>
-  </select>
-  <label>Background Music & Sound Effects</label>
-  <select id="sound">
-   <option>Music + Sound Effects</option>
-   <option>Background Music Only</option>
-   <option>Sound Effects Only</option>
-   <option>No Sound</option>
-  </select>
-  <button class="primary" onclick="generateProject()">✨ Generate Scene Plan</button>
-  <p class="small">यह अभी प्लान बनाता है, असली वीडियो रेंडर नहीं करता।</p>
- </div>
- <div id="output"></div>
+<section class="page" id="create">
+<div class="card">
+<h2>Create a Video Project</h2>
+<p class="muted">Enter your story details to prepare scene-by-scene prompts.</p>
+<div class="field"><label>Project Name</label><input id="projectName" placeholder="Example: Gareeb Kisan aur Jadui Kuan"></div>
+<div class="field"><label>Your Story / Script</label><textarea id="story" placeholder="यहाँ अपनी पूरी कहानी लिखें..."></textarea></div>
+<div class="formgrid">
+<div class="field"><label>Video Duration</label><select id="duration"><option value="1">1 Minute</option><option value="3" selected>3 Minutes</option><option value="5">5 Minutes</option><option value="8">8 Minutes</option><option value="10">10 Minutes</option></select></div>
+<div class="field"><label>Visual Style</label><select id="style"><option>3D Animated Movie</option><option>Ultra Realistic Cinematic</option><option>Cartoon Animation</option><option>Anime</option><option>Documentary Style</option></select></div>
+<div class="field"><label>Video Format</label><select id="format"><option>Vertical 9:16</option><option>Landscape 16:9</option><option>Square 1:1</option></select></div>
+<div class="field"><label>Narration</label><select id="voice"><option>Hindi Male Narrator</option><option>Hindi Female Narrator</option><option>English Narrator</option><option>No Narration</option></select></div>
+<div class="field full"><label>Character Details (same character in every scene)</label><textarea id="character" style="min-height:90px" placeholder="Character का चेहरा, कपड़े, उम्र, बाल और बाकी पहचान लिखें..."></textarea></div>
+</div>
+<div class="actions"><button class="btn" onclick="generatePlan()">✦ Generate Scene Plan</button><button class="btn secondary" onclick="clearForm()">Clear Form</button></div>
+<div id="resultArea"></div>
+</div>
 </section>
 
-<section id="history" class="hidden">
- <div class="panel">
-  <h2>📁 Your Project History</h2>
-  <div id="historyList"></div>
- </div>
+<section class="page" id="projects">
+<div class="card"><h2>My Projects</h2><p class="muted">Your saved projects on this device.</p><div id="projectList"></div></div>
 </section>
 
-<section id="about" class="hidden">
- <div class="panel">
-  <h2>About VidoMagic AI</h2>
-  <p>VidoMagic AI एक AI Video Creation Studio का शुरुआती प्रोटोटाइप है। हमारा लक्ष्य स्टोरी राइटिंग, Scene Planning, Character Consistency, Voice, Music और Video Export को एक ही प्लेटफॉर्म पर लाना है।</p>
-  <p class="small">AI video generation, user login, cloud storage और payment जैसी सुविधाओं के लिए सुरक्षित backend और संबंधित सेवाओं का कनेक्शन अभी बाकी है।</p>
- </div>
+<section class="page" id="integrations">
+<div class="card"><h2>AI Integrations</h2><p class="muted">Connect providers through a secure backend when ready.</p>
+<div class="integration"><div><strong>AI Story Generation</strong><div class="tag">Language model API</div></div><span class="pending">Not Connected</span></div>
+<div class="integration"><div><strong>AI Image Generation</strong><div class="tag">Image provider API</div></div><span class="pending">Not Connected</span></div>
+<div class="integration"><div><strong>AI Video Generation</strong><div class="tag">Video provider API</div></div><span class="pending">Not Connected</span></div>
+<div class="integration"><div><strong>Hindi Voice Generation</strong><div class="tag">Text-to-speech API</div></div><span class="pending">Not Connected</span></div>
+<div class="integration"><div><strong>Cloud Storage & Export</strong><div class="tag">Backend and file storage</div></div><span class="pending">Not Connected</span></div>
+<div class="notice">Never put secret API keys in this website's frontend code. API keys must be stored securely on the server.</div>
+</div>
+</section>
+
+<section class="page" id="about">
+<div class="card"><h2>About VidoMagic AI</h2><p class="muted" style="line-height:1.8">VidoMagic AI is a creative workspace for planning AI videos. Create story projects, prepare scene prompts, maintain character descriptions and save your work locally.</p><h3>Current version</h3><p class="muted">Version 2.0 — Frontend Studio Preview</p><h3>Planned development</h3><p class="muted">Secure login, cloud database, AI story and image generation, video rendering, Hindi voice, music, editing, MP4 export, subscriptions and administration.</p></div>
 </section>
 </main>
-
-<footer>VidoMagic AI Studio • Creative Video Workspace</footer>
-
+</div>
+<div class="mobilebar">
+<button class="active" data-page="dashboard">⌂<br>Home</button>
+<button data-page="create">✦<br>Create</button>
+<button data-page="projects">▣<br>Projects</button>
+<button data-page="integrations">◈<br>AI Tools</button>
+<button data-page="about">ⓘ<br>About</button>
+</div>
 <script>
-let projects=[];
-try{projects=JSON.parse(localStorage.getItem("vidomagic_projects")||"[]")}catch(e){projects=[]}
-
-function showPage(page,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(page==="history")renderHistory();
+const KEY="vidomagic_projects";
+let currentPlan=null;
+function getProjects(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return []}}
+function saveProjects(items){localStorage.setItem(KEY,JSON.stringify(items));updateStats();renderProjects()}
+function updateStats(){document.getElementById("statProjects").textContent=getProjects().length}
+function showPage(name){
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
+document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+const titles={dashboard:"Dashboard",create:"Create Video",projects:"My Projects",integrations:"AI Integrations",about:"About Studio"};
+document.getElementById("pageTitle").textContent=titles[name]||"Studio";
+if(name==="projects")renderProjects();
+window.scrollTo(0,0);
 }
-
-function generateProject(){
- const name=document.getElementById("projectName").value.trim()||"My Video Project";
- const story=document.getElementById("story").value.trim();
- const duration=Number(document.getElementById("duration").value);
- const style=document.getElementById("style").value;
- const format=document.getElementById("format").value;
- const character=document.getElementById("character").value;
- const voice=document.getElementById("voice").value;
- const sound=document.getElementById("sound").value;
-
- if(!story){alert("कृपया पहले अपनी कहानी लिखें।");return;}
-
- const sentences=story.match(/[^।.!?]+[।.!?]?/g)||[story];
- const count=Math.max(1,Math.ceil(duration*60/15));
- const output=document.getElementById("output");
- let html='<div class="panel"><h2>🎥 Generated Scene Plan</h2>';
- html+='<p><b>'+escapeHTML(name)+'</b></p>';
- html+='<p class="small">'+duration+' Minutes • '+escapeHTML(style)+' • '+escapeHTML(format)+'</p>';
- html+='<button class="secondary" onclick="downloadPlan()">⬇ Download Scene Plan</button></div>';
-
- let scenes=[];
- for(let i=0;i<count;i++){
-  const line=sentences[i%sentences.length].trim();
-  const scene={
-   number:i+1,
-   narration:line,
-   prompt:style+", "+format+", cinematic scene based on: "+line+
-   ". Detailed environment, natural movement, expressive animation, high quality lighting. "+
-   (character==="yes"?"Maintain exactly the same character design, face, clothes and proportions in every scene.":""),
-   camera:"Cinematic camera movement, smooth tracking shot",
-   sound:sound
-  };
-  scenes.push(scene);
-  html+='<div class="scene"><h3>Scene '+(i+1)+' <span class="tag">15 Seconds</span></h3>';
-  html+='<p><b>🎙️ Narration:</b> '+escapeHTML(scene.narration)+'</p>';
-  html+='<p><b>🎬 Video Prompt:</b> '+escapeHTML(scene.prompt)+'</p>';
-  html+='<p><b>📷 Camera:</b> '+escapeHTML(scene.camera)+'</p>';
-  html+='<p><b>🔊 Sound:</b> '+escapeHTML(scene.sound)+'</p></div>';
- }
- html+='<div class="panel"><p>🎤 Voice: '+escapeHTML(voice)+'</p><p>👤 Character Consistency: '+(character==="yes"?"ON":"OFF")+'</p><p class="small">यह Scene Plan है। वीडियो बनाने के लिए AI video API जोड़ना बाकी है।</p></div>';
- output.innerHTML=html;
-
- const project={name,story,duration,style,format,voice,sound,scenes,date:new Date().toLocaleString()};
- projects.unshift(project);
- projects=projects.slice(0,30);
- saveProjects();
- window.currentProject=project;
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function generatePlan(){
+const name=document.getElementById("projectName").value.trim()||"My Video Project";
+const story=document.getElementById("story").value.trim();
+if(!story){alert("कृपया पहले अपनी कहानी लिखें।");return}
+const duration=Number(document.getElementById("duration").value);
+const style=document.getElementById("style").value;
+const format=document.getElementById("format").value;
+const voice=document.getElementById("voice").value;
+const character=document.getElementById("character").value.trim()||"Keep the main character visually consistent throughout all scenes.";
+const sentences=story.split(/(?<=[।.!?])\s+/).filter(Boolean);
+const count=Math.max(1,Math.ceil(duration*60/15));
+const scenes=[];
+for(let i=0;i<count;i++){
+const part=sentences.length?sentences.slice(Math.floor(i*sentences.length/count),Math.max(Math.floor((i+1)*sentences.length/count),Math.floor(i*sentences.length/count)+1)).join(" "):story;
+scenes.push({number:i+1,seconds:"15 seconds",text:part||story,prompt:`${style}, ${format}. Scene ${i+1} of the same story. ${part||story} Character consistency: ${character} Cinematic camera movement, detailed environment, smooth natural animation, coherent action. No random character redesign.`});
 }
-
-function saveProjects(){
- try{localStorage.setItem("vidomagic_projects",JSON.stringify(projects))}
- catch(e){alert("फोन में स्टोरेज कम है। पुराने प्रोजेक्ट हटाकर कोशिश करें।")}
+currentPlan={id:Date.now(),name,duration,style,format,voice,character,story,scenes,created:new Date().toISOString()};
+const area=document.getElementById("resultArea");
+area.innerHTML=`<h3 class="section-title">Scene Plan Ready · ${scenes.length} scenes</h3><div class="notice">यह एक scene-by-scene prompt plan है, rendered video नहीं। हर prompt को अपने चुने हुए AI video tool में इस्तेमाल कर सकते हैं।</div><div class="actions"><button class="btn" onclick="copyAll()">Copy All Prompts</button><button class="btn secondary" onclick="downloadPlan()">Download JSON</button><button class="btn secondary" onclick="saveCurrent()">Save Project</button></div><div id="sceneOutputs"></div>`;
+document.getElementById("sceneOutputs").innerHTML=scenes.map(s=>`<div class="card" style="margin-top:12px"><strong>Scene ${s.number} · ${s.seconds}</strong><div class="output">${escapeHTML(s.prompt)}</div><button class="btn secondary" style="margin-top:10px" onclick="copyScene(${s.number-1})">Copy Scene Prompt</button></div>`).join("");
 }
-
-function renderHistory(){
- const list=document.getElementById("historyList");
- if(!projects.length){list.innerHTML='<p class="small">अभी कोई प्रोजेक्ट सेव नहीं है।</p>';return;}
- list.innerHTML=projects.map((p,i)=>'<div class="item"><b>'+escapeHTML(p.name)+'</b><p class="small">'+p.duration+' मिनट • '+escapeHTML(p.date)+'</p><button class="secondary" onclick="downloadHistory('+i+')">Download Plan</button> <button class="secondary" onclick="deleteProject('+i+')">Delete</button></div>').join("");
-}
-
+function copyText(text){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>alert("कॉपी हो गया!")).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");alert("कॉपी हो गया!")}catch(e){alert("कॉपी नहीं हुआ। कृपया दोबारा कोशिश करें।")}t.remove()}
+function copyAll(){if(currentPlan)copyText(currentPlan.scenes.map(s=>`SCENE ${s.number}\n${s.prompt}`).join("\n\n"))}
+function copyScene(i){if(currentPlan)copyText(currentPlan.scenes[i].prompt)}
 function downloadPlan(){
- if(!window.currentProject){alert("पहले Scene Plan बनाएँ।");return;}
- downloadJSON(window.currentProject);
+if(!currentPlan)return;
+const blob=new Blob([JSON.stringify(currentPlan,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="vidomagic-project.json";a.click();URL.revokeObjectURL(url);
 }
-
-function downloadHistory(i){downloadJSON(projects[i])}
-
-function downloadJSON(data){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="VidoMagic-Scene-Plan.json";a.click();
- URL.revokeObjectURL(url);
+function saveCurrent(){
+if(!currentPlan)return;
+const items=getProjects();items.unshift(currentPlan);saveProjects(items);
+alert("Project इस browser में save हो गया!");
 }
-
-function deleteProject(i){
- if(confirm("क्या आप यह प्रोजेक्ट हटाना चाहते हैं?")){
-  projects.splice(i,1);saveProjects();renderHistory();
- }
+function renderProjects(){
+const list=document.getElementById("projectList");const items=getProjects();
+if(!items.length){list.innerHTML='<p class="muted" style="padding:20px 0">अभी कोई project save नहीं है। Create Video से अपना पहला project बनाएँ।</p>';return}
+list.innerHTML=items.map(p=>`<div class="project"><div><strong>${escapeHTML(p.name)}</strong><span class="tag">${p.duration} min · ${p.scenes?.length||0} scenes · ${new Date(p.created).toLocaleDateString()}</span></div><div class="actions"><button class="btn secondary" onclick="openProject(${p.id})">Open</button><button class="btn danger" onclick="deleteProject(${p.id})">Delete</button></div></div>`).join("");
 }
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function openProject(id){
+const p=getProjects().find(x=>x.id===id);if(!p)return;
+currentPlan=p;showPage("create");
+document.getElementById("projectName").value=p.name;
+document.getElementById("story").value=p.story;
+document.getElementById("duration").value=p.duration;
+document.getElementById("style").value=p.style;
+document.getElementById("format").value=p.format;
+document.getElementById("voice").value=p.voice;
+document.getElementById("character").value=p.character;
+const area=document.getElementById("resultArea");
+area.innerHTML=`<h3 class="section-title">Saved Scene Plan · ${p.scenes.length} scenes</h3><div class="actions"><button class="btn" onclick="copyAll()">Copy All Prompts</button><button class="btn secondary" onclick="downloadPlan()">Download JSON</button></div><div id="sceneOutputs"></div>`;
+document.getElementById("sceneOutputs").innerHTML=p.scenes.map(s=>`<div class="card" style="margin-top:12px"><strong>Scene ${s.number}</strong><div class="output">${escapeHTML(s.prompt)}</div><button class="btn secondary" style="margin-top:10px" onclick="copyScene(${s.number-1})">Copy Scene Prompt</button></div>`).join("");
 }
+function deleteProject(id){if(!confirm("क्या आप यह project delete करना चाहते हैं?"))return;saveProjects(getProjects().filter(p=>p.id!==id))}
+function clearForm(){["projectName","story","character"].forEach(id=>document.getElementById(id).value="");document.getElementById("resultArea").innerHTML="";currentPlan=null}
+updateStats();renderProjects();
 </script>
 </body>
-                                           </html>
-                                           
+ </html>
+ 

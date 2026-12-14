@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1c">
+<title>VidoMagic AI Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d1c;color:#eef2ff;font-family:Arial,sans-serif}header{padding:22px;background:#111a32;border-bottom:1px solid #273452}h1{margin:0;color:#9b8cff}header p{color:#aab6d2;margin:8px 0 0}.wrap{max-width:1050px;margin:auto;padding:18px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav button,.btn{border:1px solid #39496e;background:#172341;color:white;padding:11px 15px;border-radius:10px}.nav button.active,.primary{background:linear-gradient(90deg,#694cff,#168bdb);border:0}section{background:#111a30;border:1px solid #263656;border-radius:16px;padding:18px;margin-bottom:16px}h2{margin-top:0}label{display:block;margin:12px 0 6px;color:#c6d2ee}input,textarea,select{width:100%;padding:12px;border-radius:9px;border:1px solid #39496e;background:#080f22;color:white;font-size:15px}textarea{min-height:110px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.muted{color:#9eabc8;font-size:14px}.status{padding:12px;border-radius:10px;background:#202d48;color:#ffd98a}.scene{padding:13px;border:1px solid #344466;border-radius:12px;margin:10px 0}.scene h3{margin:0 0 8px;color:#b8aaff}.scene p{white-space:pre-wrap;color:#cbd5eb}.btn{cursor:pointer;margin:5px 4px 5px 0}.small{font-size:12px;color:#93a2c4}a{color:#9dcbff}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>VidoMagic AI</h1><p>AI Video Creation Studio · Plan • Create • Manage</p></div></header>
+<main class="wrap">
+<div class="nav">
+<button class="active" onclick="show('home',this)">Dashboard</button>
+<button onclick="show('create',this)">Create Video</button>
+<button onclick="show('projects',this)">My Projects</button>
+<button onclick="show('connect',this)">AI Integrations</button>
+</div>
+<section id="home"><h2>Welcome to VidoMagic AI</h2><p>अपनी कहानी को scene-by-scene वीडियो प्रोजेक्ट में बदलने की तैयारी करें।</p><div class="grid"><div class="scene"><h3>Scene Planner</h3><p>कहानी को छोटे दृश्यों में बाँटें।</p></div><div class="scene"><h3>Project History</h3><p>अपने सेव किए गए प्रोजेक्ट देखें।</p></div><div class="scene"><h3>4K · 16:9</h3><p>Landscape वीडियो प्रोजेक्ट सेटिंग।</p></div></div><p class="status" id="backend">Backend status जाँचा जा रहा है…</p></section>
+<section id="create" hidden><h2>Create Video Project</h2><label>वीडियो का नाम</label><input id="title" placeholder="जैसे: जादुई कुआँ"><label>अपनी पूरी कहानी लिखें</label><textarea id="story" placeholder="यहाँ अपनी हिंदी कहानी लिखें..."></textarea><div class="grid"><div><label>वीडियो अवधि</label><select id="duration"><option>1 मिनट</option><option>3 मिनट</option><option>5 मिनट</option><option>8 मिनट</option><option>10 मिनट</option></select></div><div><label>वीडियो स्टाइल</label><select id="style"><option>3D Cartoon Animation</option><option>Cinematic Realistic</option><option>Anime</option><option>Miniature Art</option></select></div><div><label>Aspect Ratio</label><select id="ratio"><option>16:9</option><option>9:16</option></select></div></div><label>Character consistency / मुख्य कैरेक्टर</label><input id="character" placeholder="कैरेक्टर का रूप और कपड़े लिखें"><p class="small">यह टूल अभी scene prompts तैयार करता है। असली AI वीडियो रेंडरिंग अभी कनेक्ट नहीं है।</p><button class="btn primary" onclick="makePlan()">Generate Scene Plan</button><button class="btn" onclick="saveProject()">Save Project</button><button class="btn" onclick="downloadPlan()">Download JSON</button><div id="scenes"></div></section>
+<section id="projects" hidden><h2>My Projects</h2><div id="projectList">अभी कोई सेव किया हुआ प्रोजेक्ट नहीं है।</div></section>
+<section id="connect" hidden><h2>AI Integrations</h2><p class="status">अभी कोई AI video provider, voice provider या music provider कनेक्ट नहीं है।</p><p class="muted">API keys को केवल सुरक्षित backend पर जोड़ा जाएगा। उन्हें इस पेज में कभी न डालें।</p><p>Backend: <a href="https://vidomagic-ai.onrender.com/docs" target="_blank" rel="noopener">API documentation</a></p></section>
+<p class="small">VidoMagic AI · Hybrid architecture · Free-first setup</p>
+</main>
+<script>
+let plan=[];
+function show(id,b){document.querySelectorAll('main section').forEach(s=>s.hidden=true);document.getElementById(id).hidden=false;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='projects')renderProjects()}
+function makePlan(){let story=document.getElementById('story').value.trim();if(!story){alert('पहले अपनी कहानी लिखें।');return}let parts=story.split(/(?<=[।!?])\s+/).filter(Boolean);if(parts.length<2)parts=story.split(/\n+/).filter(Boolean);if(!parts.length)parts=[story];plan=parts.map((line,i)=>({scene:i+1,text:`${document.getElementById('style').value}, ${document.getElementById('ratio').value}, 4K. Same character throughout: ${document.getElementById('character').value||'Keep the main character visually consistent'}. Scene ${i+1}: ${line}. Show the action clearly, cinematic lighting, detailed background, smooth animation. No subtitles, no watermark.`}));document.getElementById('scenes').innerHTML='<h3>Scene prompts</h3>'+plan.map(s=>`<div class="scene"><h3>Scene ${s.scene}</h3><p>${escapeHtml(s.text)}</p><button class="btn" onclick="copyText(${s.scene-1})">Copy prompt</button></div>`).join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function copyText(i){navigator.clipboard.writeText(plan[i].text).then(()=>alert('Prompt copied')).catch(()=>alert('Copy सुविधा उपलब्ध नहीं हुई।'))}
+function getProjects(){try{return JSON.parse(localStorage.getItem('vidomagic_projects')||'[]')}catch(e){return []}}
+function saveProject(){if(!plan.length){alert('पहले Generate Scene Plan दबाएँ।');return}let p=getProjects();p.unshift({id:Date.now(),title:document.getElementById('title').value||'Untitled Project',story:document.getElementById('story').value,plan});localStorage.setItem('vidomagic_projects',JSON.stringify(p));alert('Project सेव हो गया।')}
+function renderProjects(){let p=getProjects();document.getElementById('projectList').innerHTML=p.length?p.map(x=>`<div class="scene"><h3>${escapeHtml(x.title)}</h3><p>${x.plan.length} scenes</p><button class="btn" onclick="openProject(${x.id})">Open</button><button class="btn" onclick="deleteProject(${x.id})">Delete</button></div>`).join(''):'अभी कोई सेव किया हुआ प्रोजेक्ट नहीं है।'}
+function openProject(id){let p=getProjects().find(x=>x.id===id);if(!p)return;document.getElementById('title').value=p.title;document.getElementById('story').value=p.story;plan=p.plan;document.getElementById('scenes').innerHTML='<h3>Saved scene prompts</h3>'+plan.map(s=>`<div class="scene"><h3>Scene ${s.scene}</h3><p>${escapeHtml(s.text)}</p></div>`).join('');show('create',document.querySelectorAll('.nav button')[1])}
+function deleteProject(id){localStorage.setItem('vidomagic_projects',JSON.stringify(getProjects().filter(x=>x.id!==id)));renderProjects()}
+function downloadPlan(){if(!plan.length){alert('पहले scene plan बनाएँ।');return}let blob=new Blob([JSON.stringify({title:document.getElementById('title').value,plan},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vidomagic-scene-plan.json';a.click();URL.revokeObjectURL(a.href)}
+fetch('https://vidomagic-ai.onrender.com/api/config').then(r=>r.json()).then(d=>document.getElementById('backend').textContent=d.provider_connected?'Backend online · Provider connected':'Backend online · AI video provider अभी कनेक्ट नहीं है').catch(()=>document.getElementById('backend').textContent='Backend अभी उपलब्ध नहीं है या शुरू हो रहा है।');
+</script>
+</body></html>
